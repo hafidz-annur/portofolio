@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Software & AI Engineer specializing in scalable systems and intelligent automation. Explore projects in AI workflows, web applications, and system design." />
+    <meta name="keywords" content="Software Engineer, AI Engineer, Automation, Portfolio, Hafidz Annur Fanany" />
+    <meta name="author" content="Hafidz Annur Fanany" />
+    <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f8f5ee" media="(prefers-color-scheme: light)">
+    <title>Hafidz Annur Fanany | Portfolio</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        surface: {
+                            50: '#f8f5ee',
+                            100: '#ede8df',
+                            200: '#e0dcd2',
+                            700: '#2a2620',
+                            800: '#161614',
+                            900: '#0c0c0a',
+                            950: '#060604',
+                        },
+                        accent: { DEFAULT: '#2837bf', dark: '#1e2a8a', light: '#4a5ce6' },
+                        muted: { light: '#7a7568', dark: '#8a8578' },
+                    },
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"DM Sans"', 'sans-serif'],
+                    },
+                }
+            }
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script>
+        (function () {
+            var stored = localStorage.getItem('dp-theme');
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var isDark = stored ? stored === 'dark' : prefersDark;
+            document.documentElement.classList.toggle('dark', isDark);
+        })();
+    </script>
+
+    <style>
+        html.theme-transitioning,
+        html.theme-transitioning *,
+        html.theme-transitioning *::before,
+        html.theme-transitioning *::after {
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease !important;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #8a8578;
+            border-radius: 3px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #3a3630;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #hero-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse at 30% 40%, rgba(40, 55, 191, 0.06) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 65%, rgba(74, 92, 230, 0.04) 0%, transparent 45%);
+        }
+
+        .dark #hero-fallback {
+            background: radial-gradient(ellipse at 30% 40%, rgba(40, 55, 191, 0.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 65%, rgba(74, 92, 230, 0.06) 0%, transparent 45%);
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, #e0dcd2 25%, #ede8df 50%, #e0dcd2 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 0.375rem;
+        }
+
+        .dark .skeleton {
+            background: linear-gradient(90deg, #1a1a18 25%, #262622 50%, #1a1a18 75%);
+            background-size: 200% 100%;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2837bf 0%, #4a5ce6 40%, #6b7fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-image {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: zoom-in;
+        }
+
+        /* Image zoom modal styles */
+        .image-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .image-modal-bg {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(4px);
+        }
+
+        .image-modal-content {
+            position: relative;
+            z-index: 10;
+            max-w-4xl;
+            max-h-[90vh];
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+        }
+
+        .image-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .image-modal-title {
+            color: #fff;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .image-modal-close {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 1.25rem;
+        }
+
+        .image-modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .image-modal-body {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: auto;
+        }
+
+        .image-modal-img {
+            max-width: 100%;
+            max-height: calc(90vh - 7rem);
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            object-fit: contain;
+            animation: zoomIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .image-modal-info {
+            padding: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .image-modal.active {
+            animation: fadeIn 0.3s ease;
+        }
+
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tech-badge {
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .tech-badge:hover {
+            transform: scale(1.06);
+        }
+
+        .theme-icon {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+            position: absolute;
+        }
+
+        :focus-visible {
+            outline: 2px solid #2837bf;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            #hero-canvas {
+                display: none !important;
+            }
+
+            .reveal-item {
+                opacity: 1;
+                transform: none;
+            }
+
+            .project-card:hover {
+                transform: none;
+            }
+        }
+
+        .filter-pill {
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .filter-pill:hover {
+            transform: scale(1.05);
+        }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .toast-enter {
+            animation: toastIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .toast-exit {
+            animation: toastOut 0.3s ease forwards;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
+
+        @keyframes gentleBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        .scroll-bounce {
+            animation: gentleBounce 2s ease-in-out infinite;
+        }
+
+        /* Neural pulse for the AI branding badge */
+        @keyframes neuralPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(40, 55, 191, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(40, 55, 191, 0);
+            }
+        }
+
+        .neural-pulse {
+            animation: neuralPulse 2.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body
+    class="font-body bg-surface-50 dark:bg-surface-900 text-surface-900 dark:text-surface-100 min-h-screen antialiased">
+
+    <!-- ===================== HEADER ===================== -->
+    <header
+        class="sticky top-0 z-50 backdrop-blur-xl bg-surface-50/80 dark:bg-surface-900/80 border-b border-surface-200 dark:border-surface-700/50"
+        role="banner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-center gap-3 sm:gap-4">
+            <a href="#"
+                class="font-display font-bold text-lg text-surface-900 dark:text-surface-100 shrink-0 select-none"
+                aria-label="Home">
+                <span class="text-accent">&lt;</span>MyPorto<span class="text-accent">/&gt;</span>
+            </a>
+
+            <div class="hidden sm:flex flex-1 max-w-md relative">
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-muted-light dark:text-muted-dark text-xs"
+                    aria-hidden="true"></i>
+                <input type="search" id="search-input" placeholder="Search projects, tech, categories..."
+                    class="w-full pl-9 pr-4 py-2 rounded-xl bg-surface-200/50 dark:bg-surface-800/50 border border-surface-200 dark:border-surface-700/60 text-sm text-surface-900 dark:text-surface-100 placeholder-muted-light dark:placeholder-muted-dark focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent/40 transition-colors"
+                    aria-label="Search projects by title, description, or technology" autocomplete="off">
+            </div>
+
+            <select id="category-filter"
+                class="hidden sm:block px-3 py-2 rounded-xl bg-surface-200/50 dark:bg-surface-800/50 border border-surface-200 dark:border-surface-700/60 text-sm text-surface-900 dark:text-surface-100 focus:outline-none focus:ring-2 focus:ring-accent/40 cursor-pointer appearance-none pr-8"
+                style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%238a8578%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22/></svg>'); background-repeat: no-repeat; background-position: right 0.6rem center;"
+                aria-label="Filter projects by category">
+                <option value="all">All Categories</option>
+            </select>
+
+            <div class="flex-1 sm:hidden"></div>
+
+            <button id="theme-toggle"
+                class="relative w-10 h-10 rounded-xl bg-surface-200/50 dark:bg-surface-800/50 border border-surface-200 dark:border-surface-700/60 flex items-center justify-center hover:bg-surface-200 dark:hover:bg-surface-800 active:scale-90 transition-all shrink-0"
+                aria-label="Toggle dark and light mode">
+                <i class="fas fa-sun theme-icon text-accent" id="icon-sun"
+                    style="transform: rotate(0deg) scale(1); opacity: 1;"></i>
+                <i class="fas fa-moon theme-icon text-accent" id="icon-moon"
+                    style="transform: rotate(90deg) scale(0); opacity: 0;"></i>
+            </button>
+        </div>
+
+        <div class="sm:hidden px-4 pb-3 flex gap-2">
+            <div class="flex-1 relative">
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-muted-light dark:text-muted-dark text-xs"
+                    aria-hidden="true"></i>
+                <input type="search" id="search-input-mobile" placeholder="Search projects..."
+                    class="w-full pl-9 pr-4 py-2 rounded-xl bg-surface-200/50 dark:bg-surface-800/50 border border-surface-200 dark:border-surface-700/60 text-sm text-surface-900 dark:text-surface-100 placeholder-muted-light dark:placeholder-muted-dark focus:outline-none focus:ring-2 focus:ring-accent/40 transition-colors"
+                    aria-label="Search projects" autocomplete="off">
+            </div>
+            <select id="category-filter-mobile"
+                class="px-3 py-2 rounded-xl bg-surface-200/50 dark:bg-surface-800/50 border border-surface-200 dark:border-surface-700/60 text-sm text-surface-900 dark:text-surface-100 focus:outline-none focus:ring-2 focus:ring-accent/40 cursor-pointer appearance-none pr-7"
+                style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%238a8578%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22/></svg>'); background-repeat: no-repeat; background-position: right 0.5rem center;"
+                aria-label="Filter by category">
+                <option value="all">All</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===================== HERO ===================== -->
+        <section id="hero"
+            class="relative min-h-[92vh] flex items-center justify-center md:overflow-hidden bg-surface-50 dark:bg-surface-900">
+            <canvas id="hero-canvas" aria-hidden="true" class="dark:opacity-100 opacity-20"></canvas>
+            <div id="hero-fallback" class="hidden" aria-hidden="true"></div>
+
+            <div class="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-transparent via-transparent to-surface-50 dark:to-surface-900"
+                aria-hidden="true"></div>
+
+            <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                <div
+                    class="inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full border border-accent/30 bg-accent/5 text-accent text-sm font-medium select-none neural-pulse">
+                    <i class="fas fa-microchip text-xs" aria-hidden="true"></i>
+                    Senior Software Engineer & AI Automation
+                </div>
+
+                <h1 class="text-3xl sm:text-6xl lg:text-7xl font-display font-bold mb-6 leading-[1.1] tracking-tight">
+                    Hi, I’m Hafidz<br>
+                    <span class="gradient-text text-2xl sm:text-6xl lg:text-7xl">Projects and Experiments</span>
+                </h1>
+
+                <p
+                    class="text-lg sm:text-xl text-gray-600 dark:text-muted-dark max-w-2xl mx-auto mb-9 leading-relaxed">
+                    Building scalable software architectures and AI-powered automation workflows that transform complex
+                    processes into efficient.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+                    <a href="#projects"
+                        class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent text-white font-semibold hover:bg-accent-light active:scale-[0.97] transition-all shadow-lg shadow-accent/20">
+                        <i class="fas fa-rocket text-sm" aria-hidden="true"></i>
+                        View My Work
+                    </a>
+                    <a href="mailto:hello@devportfolio.dev"
+                        class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-surface-200 dark:border-surface-700 text-surface-900 dark:text-surface-100 font-semibold hover:bg-surface-200/50 dark:hover:bg-surface-800/50 active:scale-[0.97] transition-all">
+                        <i class="fas fa-envelope text-sm" aria-hidden="true"></i>
+                        Get In Touch
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-8 sm:gap-14">
+                    <div class="text-center">
+                        <div class="text-3xl font-display font-bold text-accent" id="stat-projects" aria-live="polite">0
+                        </div>
+                        <div class="text-sm text-muted-light dark:text-muted-dark mt-1">Projects</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-display font-bold text-accent" id="stat-ai" aria-live="polite">0</div>
+                        <div class="text-sm text-muted-light dark:text-muted-dark mt-1">Web App</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-display font-bold text-accent" id="stat-automations"
+                            aria-live="polite">0</div>
+                        <div class="text-sm text-muted-light dark:text-muted-dark mt-1">Automations</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-display font-bold text-accent" id="stat-landing-page" aria-live="polite">0</div>
+                        <div class="text-sm text-muted-light dark:text-muted-dark mt-1">Landing Page</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-display font-bold text-accent" id="stat-tech" aria-live="polite">0
+                        </div>
+                        <div class="text-sm text-muted-light dark:text-muted-dark mt-1">Technologies</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute md:bottom-8 -bottom-2 left-1/2 -translate-x-1/2 z-10 scroll-bounce" aria-hidden="true">
+                <i class="fas fa-chevron-down text-accent/40 text-lg"></i>
+            </div>
+        </section>
+
+        <!-- ===================== PROJECTS ===================== -->
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-display font-bold mb-3 tracking-tight">Featured Projects</h2>
+                <p class="text-muted-light dark:text-muted-dark max-w-xl mx-auto">
+                    A curated selection of software systems and AI automations I've designed, built, and shipped into
+                    production.
+                </p>
+            </div>
+
+            <div id="active-filters" class="flex flex-wrap gap-2 mb-8 justify-center hidden" aria-label="Active filters"
+                role="list"></div>
+
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list"
+                aria-label="Project cards"></div>
+
+            <!-- ===================== PAGINATION ===================== -->
+            <div id="pagination-container" class="flex justify-center items-center gap-4 mt-12 mb-8 hidden">
+                <button id="pagination-prev"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-surface-200 dark:border-surface-700 text-surface-900 dark:text-surface-100 font-medium hover:bg-surface-200/50 dark:hover:bg-surface-800/50 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    aria-label="Previous page">
+                    <i class="fas fa-chevron-left text-sm" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">Previous</span>
+                </button>
+                <div id="pagination-info"
+                    class="text-sm text-muted-light dark:text-muted-dark font-medium whitespace-nowrap">Page <span
+                        id="current-page">1</span> of <span id="total-pages">1</span></div>
+                <div id="pagination-numbers" class="hidden sm:flex gap-2" role="group" aria-label="Page numbers"></div>
+                <button id="pagination-next"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-surface-200 dark:border-surface-700 text-surface-900 dark:text-surface-100 font-medium hover:bg-surface-200/50 dark:hover:bg-surface-800/50 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    aria-label="Next page">
+                    <span class="hidden sm:inline">Next</span>
+                    <i class="fas fa-chevron-right text-sm" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div id="empty-state" class="hidden text-center py-20">
+                <i class="fas fa-search text-4xl text-surface-200 dark:text-surface-700 mb-4" aria-hidden="true"></i>
+                <h3 class="text-xl font-display font-semibold mb-2">No projects found</h3>
+                <p class="text-muted-light dark:text-muted-dark">Try adjusting your search or filter criteria.</p>
+                <button onclick="DP.filterLogic.clearAll()"
+                    class="mt-4 px-5 py-2 rounded-xl bg-accent text-white font-medium text-sm hover:bg-accent-light active:scale-95 transition-all">
+                    Clear Filters
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== IMAGE ZOOM MODAL ===================== -->
+    <div id="image-modal" class="image-modal" role="dialog" aria-modal="true" aria-labelledby="image-modal-title">
+        <div class="image-modal-bg" id="modal-bg"></div>
+        <div class="image-modal-content">
+            <div class="image-modal-header">
+                <h2 id="image-modal-title" class="image-modal-title">View Image</h2>
+                <button class="image-modal-close" id="modal-close-btn" aria-label="Close image viewer">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="image-modal-body">
+                <img id="modal-image" class="image-modal-img" src="" alt="">
+            </div>
+            <div class="image-modal-info" id="modal-info"></div>
+        </div>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="py-8 px-4 border-t border-surface-200 dark:border-surface-700/50" role="contentinfo">
+        <div
+            class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-muted-light dark:text-muted-dark">
+            <p>&copy; <span id="footer-year"></span> Hafidz - Portofolio</p>
+            <div class="flex items-center gap-4">
+                <span id="last-updated" class="flex items-center gap-1.5">
+                    <i class="fas fa-clock text-xs" aria-hidden="true"></i>
+                    <span></span>
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <i class="fas fa-eye text-xs" aria-hidden="true"></i>
+                    <span id="visit-count">0</span> visits
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== BACK TO TOP ===================== -->
+    <button id="back-to-top"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-xl bg-accent text-white shadow-lg shadow-accent/25 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-accent-light active:scale-90"
+        aria-label="Scroll back to top">
+        <i class="fas fa-arrow-up text-sm" aria-hidden="true"></i>
+    </button>
+
+    <!-- ===================== TOAST CONTAINER ===================== -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[60] flex flex-col items-end gap-2" aria-live="polite"
+        aria-atomic="true"></div>
+
+    <!-- ===================== APPLICATION LOGIC ===================== -->
+    <script>
+        const DP = window.DP = (() => {
+            'use strict';
+
+            const config = {
+                sheetApiUrl: 'https://script.google.com/macros/s/AKfycbwlhgOg83FxpM6b7v-zA7wPaQK4LyaTwrsorg-8QepFIF3wzcIYXvWJfXkUheSbycI_/exec',
+                cacheKey: 'dp-projects-cache',
+                cacheDuration: 3600000,
+                themeKey: 'dp-theme',
+                visitsKey: 'dp-visits',
+            };
+
+            let allProjects = [];
+            let filteredProjects = [];
+            let searchQuery = '';
+            let selectedCategory = 'all';
+            let lastUpdated = '';
+            let isDark = document.documentElement.classList.contains('dark');
+            let currentPage = 1;
+            const itemsPerPage = 9;
+
+            const FALLBACK_PROJECTS = [
+                {
+                    title: "AI Document Pipeline",
+                    description: "End-to-end automated document processing pipeline using LLMs for classification, extraction, and summarization. Handles 50K+ documents daily with 98.6% accuracy.",
+                    category: "AI Automation",
+                    tech: ["Qwen", "LangChain", "GPT-4", "AWS Lambda"],
+                    demoUrl: "#", codeUrl: "#",
+                    imageUrl: "https://picsum.photos/seed/aidocpipe/600/400.jpg",
+                    featured: true,
+                    confidential: true
+                },
+                {
+                    title: "Intelligent CI/CD Orchestrator",
+                    description: "Self-healing CI/CD platform that uses ML to predict build failures, auto-resolve flaky tests, and optimize deployment schedules across microservices.",
+                    category: "DevOps AI",
+                    tech: ["Go", "Kubernetes", "TensorFlow", "gRPC"],
+                    demoUrl: "#", codeUrl: "#",
+                    imageUrl: "https://picsum.photos/seed/cicdai/600/400.jpg",
+                    featured: true,
+                    confidential: true
+                },
+                {
+                    title: "Conversational Data Analyst",
+                    description: "Natural language interface for business intelligence — ask questions in plain English, get instant SQL queries, visualizations, and anomaly insights.",
+                    category: "AI Automation",
+                    tech: ["React", "FastAPI", "OpenAI", "PostgreSQL"],
+                    demoUrl: "#", codeUrl: "#",
+                    imageUrl: "https://picsum.photos/seed/chatdata/600/400.jpg",
+                    featured: false,
+                    confidential: false
+                },
+                {
+                    title: "Predictive Scaling Engine",
+                    description: "ML-powered infrastructure autoscaler that predicts traffic patterns 2 hours ahead, reducing cloud costs by 34% while maintaining 99.99% uptime.",
+                    category: "Infrastructure",
+                    tech: ["Python", "AWS", "Prophet", "Terraform"],
+                    demoUrl: "#", codeUrl: "#",
+                    imageUrl: "https://picsum.photos/seed/prescale/600/400.jpg",
+                    featured: false,
+                    confidential: false
+                },
+                {
+                    title: "Multi-Agent Research Assistant",
+                    description: "Autonomous multi-agent system that researches topics, synthesizes findings, and produces structured reports with citations — from query to deliverable in minutes.",
+                    category: "AI Automation",
+                    tech: ["CrewAI", "GPT-4", "Pinecone", "FastAPI"],
+                    demoUrl: "#", codeUrl: "#",
+                    imageUrl: "https://picsum.photos/seed/multagent/600/400.jpg",
+                    featured: true,
+                    confidential: false
+                },
+                {
+                    title: "Real-Time Fraud Detector",
+                    description: "Stream processing fraud detection system analyzing transaction patterns with sub-100ms latency. Custom ML models trained on 2M+ historical transactions.",
+                    category: "Machine Learning",
+                    tech: ["Apache Kafka", "Python", "XGBoost", "Redis"],
+                    demoUrl: "#", codeUrl: "#",
+                    imageUrl: "https://picsum.photos/seed/frauddet/600/400.jpg",
+                    featured: false,
+                    confidential: true
+                },
+                {
+                    title: "Automated QA Bot",
+                    description: "Visual regression testing bot with AI-powered UI comparison, automatic test generation from user sessions, and Slack-based approval workflows.",
+                    category: "DevOps AI",
+                    tech: ["Playwright", "GPT-4 Vision", "Node.js", "Docker"],
+                    demoUrl: "#", codeUrl: "#",
+                    imageUrl: "https://picsum.photos/seed/qabot/600/400.jpg",
+                    featured: false,
+                    confidential: false
+                },
+                {
+                    title: "Smart Workflow Builder",
+                    description: "Drag-and-drop workflow automation platform with 200+ integrations, conditional logic, AI-powered error recovery, and real-time execution monitoring.",
+                    category: "SaaS Platform",
+                    tech: ["React", "Node.js", "Redis", "PostgreSQL"],
+                    demoUrl: "#", codeUrl: "#",
+                    imageUrl: "https://picsum.photos/seed/workflowb/600/400.jpg",
+                    featured: true,
+                    confidential: false
+                },
+                {
+                    title: "Neural Code Reviewer",
+                    description: "AI-powered code review assistant that detects bugs, suggests optimizations, enforces architecture patterns, and learns from team feedback over time.",
+                    category: "Developer Tool",
+                    tech: ["TypeScript", "Anthropic", "AST Parsing", "VS Code API"],
+                    demoUrl: "#", codeUrl: "#",
+                    imageUrl: "https://picsum.photos/seed/neurrev/600/400.jpg",
+                    featured: false,
+                    confidential: false
+                },
+                {
+                    title: "Tech Startup Landing",
+                    description: "Modern landing page for tech startup with smooth animations, conversion-optimized sections, and mobile-responsive design. Features interactive hero section and testimonial carousel.",
+                    category: "Landing Page",
+                    tech: ["React", "Framer Motion", "Tailwind CSS", "Vercel"],
+                    demoUrl: "#", codeUrl: "#",
+                    imageUrl: "https://picsum.photos/seed/landingtech/600/400.jpg",
+                    featured: false,
+                    confidential: false
+                },
+                {
+                    title: "SaaS Product Showcase",
+                    description: "Premium landing page showcasing SaaS product features with animated pricing tables, customer testimonials, and integrated booking system for demos.",
+                    category: "Landing Page",
+                    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Stripe"],
+                    demoUrl: "#", codeUrl: "#",
+                    imageUrl: "https://picsum.photos/seed/saasland/600/400.jpg",
+                    featured: false,
+                    confidential: false
+                }
+            ];
+
+            const utils = {
+                debounce(fn, delay) {
+                    let timer = null;
+                    return function (...args) {
+                        clearTimeout(timer);
+                        timer = setTimeout(() => fn.apply(this, args), delay);
+                    };
+                },
+
+                showToast(message, type = 'info') {
+                    const container = document.getElementById('toast-container');
+                    if (!container) return;
+                    const toast = document.createElement('div');
+                    const bgClass = type === 'error' ? 'bg-red-600/90 text-white'
+                        : type === 'success' ? 'bg-emerald-600/90 text-white'
+                            : 'bg-surface-800/90 dark:bg-surface-200/90 text-surface-100 dark:text-surface-900';
+                    toast.className = `toast-enter px-4 py-3 rounded-lg shadow-xl text-sm font-medium max-w-xs ${bgClass}`;
+                    toast.textContent = message;
+                    toast.setAttribute('role', 'status');
+                    container.appendChild(toast);
+                    setTimeout(() => {
+                        toast.classList.remove('toast-enter');
+                        toast.classList.add('toast-exit');
+                        setTimeout(() => toast.remove(), 300);
+                    }, 4000);
+                },
+
+                animateCounter(el, target, duration = 1200) {
+                    if (!el) return;
+                    const start = performance.now();
+                    function tick(now) {
+                        const progress = Math.min((now - start) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        el.textContent = Math.round(target * eased);
+                        if (progress < 1) requestAnimationFrame(tick);
+                    }
+                    requestAnimationFrame(tick);
+                },
+
+                formatDate(isoString) {
+                    if (!isoString) return 'Recently';
+                    try {
+                        return new Date(isoString).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                    } catch { return 'Recently'; }
+                }
+            };
+
+            const dataFetcher = {
+                // Expected Google Sheet columns:
+                // title, description, category, tech (comma-separated), demoUrl, codeUrl, imageUrl, featured (TRUE/FALSE), confidential (TRUE/FALSE)
+                async fetch() {
+                    if (config.sheetApiUrl && config.sheetApiUrl !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+                        try {
+                            const controller = new AbortController();
+                            const timeout = setTimeout(() => controller.abort(), 6000);
+                            const res = await fetch(config.sheetApiUrl, { signal: controller.signal });
+                            clearTimeout(timeout);
+                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                            const data = await res.json();
+                            try {
+                                localStorage.setItem(config.cacheKey, JSON.stringify({ ts: Date.now(), data }));
+                            } catch { /* storage full */ }
+                            return data;
+                        } catch (err) {
+                            console.warn('API fetch failed:', err.message);
+                        }
+                    }
+
+                    try {
+                        const cached = JSON.parse(localStorage.getItem(config.cacheKey));
+                        if (cached && (Date.now() - cached.ts) < config.cacheDuration) {
+                            utils.showToast('Showing cached project data', 'info');
+                            return cached.data;
+                        }
+                    } catch { /* invalid cache */ }
+
+                    if (config.sheetApiUrl !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+                        utils.showToast('Using offline project data', 'info');
+                    }
+                    return { projects: FALLBACK_PROJECTS, lastUpdated: new Date().toISOString() };
+                }
+            };
+
+            const themeManager = {
+                init() {
+                    this.updateToggleIcon(isDark);
+                    document.getElementById('theme-toggle').addEventListener('click', () => this.toggle());
+
+                    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                        if (!localStorage.getItem(config.themeKey)) {
+                            isDark = e.matches;
+                            document.documentElement.classList.toggle('dark', isDark);
+                            this.updateToggleIcon(isDark);
+                            this.dispatchThemeEvent();
+                        }
+                    });
+                },
+
+                toggle() {
+                    isDark = !isDark;
+                    document.documentElement.classList.add('theme-transitioning');
+                    document.documentElement.classList.toggle('dark', isDark);
+                    localStorage.setItem(config.themeKey, isDark ? 'dark' : 'light');
+                    this.updateToggleIcon(isDark);
+                    this.dispatchThemeEvent();
+                    setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 450);
+                },
+
+                updateToggleIcon(dark) {
+                    const sun = document.getElementById('icon-sun');
+                    const moon = document.getElementById('icon-moon');
+                    if (!sun || !moon) return;
+                    if (dark) {
+                        sun.style.transform = 'rotate(0deg) scale(1)'; sun.style.opacity = '1';
+                        moon.style.transform = 'rotate(90deg) scale(0)'; moon.style.opacity = '0';
+                    } else {
+                        sun.style.transform = 'rotate(-90deg) scale(0)'; sun.style.opacity = '0';
+                        moon.style.transform = 'rotate(0deg) scale(1)'; moon.style.opacity = '1';
+                    }
+                },
+
+                dispatchThemeEvent() {
+                    document.dispatchEvent(new CustomEvent('themechange', { detail: { isDark } }));
+                }
+            };
+
+            const filterLogic = {
+                setSearch(query) {
+                    searchQuery = query.trim().toLowerCase();
+                    currentPage = 1;
+                    this.apply();
+                },
+
+                setCategory(cat) {
+                    selectedCategory = cat;
+                    currentPage = 1;
+                    this.apply();
+                },
+
+                clearAll() {
+                    searchQuery = '';
+                    selectedCategory = 'all';
+                    currentPage = 1;
+                    const si = document.getElementById('search-input');
+                    const sim = document.getElementById('search-input-mobile');
+                    const cf = document.getElementById('category-filter');
+                    const cfm = document.getElementById('category-filter-mobile');
+                    if (si) si.value = '';
+                    if (sim) si.value = '';
+                    if (cf) cf.value = 'all';
+                    if (cfm) cfm.value = 'all';
+                    this.apply();
+                },
+
+                apply() {
+                    filteredProjects = allProjects.filter(p => {
+                        if (selectedCategory !== 'all' && p.category !== selectedCategory) return false;
+                        if (searchQuery) {
+                            const haystack = (p.title + ' ' + p.description + ' ' + p.tech.join(' ') + ' ' + p.category).toLowerCase();
+                            return haystack.includes(searchQuery);
+                        }
+                        return true;
+                    });
+                    renderer.renderCards();
+                    renderer.renderActiveFilters();
+                },
+
+                extractCategories(projects) {
+                    const cats = new Set();
+                    projects.forEach(p => { if (p.category) cats.add(p.category); });
+                    return [...cats].sort();
+                }
+            };
+
+            const renderer = {
+                renderSkeletons(count = 6) {
+                    const grid = document.getElementById('project-grid');
+                    if (!grid) return;
+                    grid.innerHTML = '';
+                    for (let i = 0; i < count; i++) {
+                        const skel = document.createElement('article');
+                        skel.className = 'rounded-xl overflow-hidden bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700/50';
+                        skel.setAttribute('aria-hidden', 'true');
+                        skel.innerHTML = `
+                        <div class="skeleton h-48 w-full"></div>
+                        <div class="p-5 space-y-3">
+                            <div class="skeleton h-5 w-3/4"></div>
+                            <div class="skeleton h-4 w-full"></div>
+                            <div class="skeleton h-4 w-5/6"></div>
+                            <div class="flex gap-2 pt-1"><div class="skeleton h-5 w-14"></div><div class="skeleton h-5 w-16"></div><div class="skeleton h-5 w-12"></div></div>
+                            <div class="skeleton h-8 w-full mt-2"></div>
+                        </div>`;
+                        grid.appendChild(skel);
+                    }
+                },
+
+                renderCards() {
+                    const grid = document.getElementById('project-grid');
+                    const empty = document.getElementById('empty-state');
+                    const paginationContainer = document.getElementById('pagination-container');
+                    if (!grid) return;
+
+                    grid.innerHTML = '';
+
+                    if (filteredProjects.length === 0) {
+                        if (empty) empty.classList.remove('hidden');
+                        if (paginationContainer) paginationContainer.classList.add('hidden');
+                        return;
+                    }
+                    if (empty) empty.classList.add('hidden');
+
+                    // Calculate pagination
+                    const totalPages = Math.ceil(filteredProjects.length / itemsPerPage);
+                    currentPage = Math.max(1, Math.min(currentPage, totalPages));
+                    const startIdx = (currentPage - 1) * itemsPerPage;
+                    const endIdx = startIdx + itemsPerPage;
+                    const pageProjects = filteredProjects.slice(startIdx, endIdx);
+
+                    // Update pagination UI
+                    if (paginationContainer) {
+                        if (totalPages > 1) {
+                            paginationContainer.classList.remove('hidden');
+                            document.getElementById('current-page').textContent = currentPage;
+                            document.getElementById('total-pages').textContent = totalPages;
+
+                            const prevBtn = document.getElementById('pagination-prev');
+                            const nextBtn = document.getElementById('pagination-next');
+                            if (prevBtn) prevBtn.disabled = currentPage === 1;
+                            if (nextBtn) nextBtn.disabled = currentPage === totalPages;
+
+                            this.renderPageNumbers(totalPages);
+                        } else {
+                            paginationContainer.classList.add('hidden');
+                        }
+                    }
+
+                    pageProjects.forEach((project, index) => {
+                        const card = document.createElement('article');
+                        card.className = 'project-card reveal-item rounded-xl overflow-hidden bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700/50 shadow-sm hover:shadow-xl hover:border-accent/20 dark:hover:border-accent/30';
+                        card.setAttribute('role', 'listitem');
+                        card.setAttribute('aria-label', project.title);
+                        card.style.transitionDelay = `${index * 0.06}s`;
+
+                        const techBadges = project.tech.map(t =>
+                            `<span class="tech-badge px-2 py-0.5 text-xs rounded-md bg-surface-100 dark:bg-surface-700/60 text-muted-light dark:text-muted-dark font-medium">${t}</span>`
+                        ).join('');
+
+                        // Choose icon based on category
+                        let catIcon = 'fa-code';
+                        if (project.category === 'AI Automation') catIcon = 'fa-robot';
+                        else if (project.category === 'DevOps AI') catIcon = 'fa-gears';
+                        else if (project.category === 'Machine Learning') catIcon = 'fa-brain';
+                        else if (project.category === 'Infrastructure') catIcon = 'fa-server';
+                        else if (project.category === 'SaaS Platform') catIcon = 'fa-cubes';
+                        else if (project.category === 'Developer Tool') catIcon = 'fa-terminal';
+                        else if (project.category === 'Landing Page') catIcon = 'fa-globe';
+
+                        card.innerHTML = `
+                        <div class="relative overflow-hidden group">
+                            <img src="${project.imageUrl}" alt="Screenshot of ${project.title}"
+                                 loading="lazy" width="600" height="400"
+                                 class="card-image w-full h-48 object-cover"
+                                 data-project-title="${project.title}"
+                                 onclick="event.stopPropagation(); DP.imageModal.open(this.src, this.getAttribute('data-project-title'))"
+                                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/${encodeURIComponent(project.title)}/600/400.jpg'">
+                            <span class="absolute top-3 left-3 px-3 py-1 text-xs font-semibold rounded-full bg-accent/90 text-white select-none flex items-center gap-1.5">
+                                <i class="fas ${catIcon} text-[0.6rem]" aria-hidden="true"></i>${project.category}
+                            </span>
+                            ${project.featured ? '<span class="absolute top-3 right-3 px-2 py-1 text-xs rounded-full bg-surface-900/70 text-accent font-medium select-none"><i class="fas fa-star text-[0.6rem] mr-1"></i>Featured</span>' : ''}
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center" style="pointer-events: none;">
+                                <i class="fas fa-search-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="pointer-events: none;"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-display font-semibold mb-2 text-surface-900 dark:text-surface-100">${project.title}</h3>
+                            <p class="text-sm text-muted-light dark:text-muted-dark mb-4 line-clamp-2 leading-relaxed">${project.description}</p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">${techBadges}</div>
+                            <div class="flex gap-4 pt-3 border-t border-surface-100 dark:border-surface-700/50">
+                                <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-light dark:hover:text-accent-light transition-colors"
+                                   aria-label="View live demo of ${project.title}">
+                                    <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i> Live Demo
+                                </a>
+                                ${project.confidential ? 
+                                    `<span class="flex items-center gap-1.5 text-sm font-medium text-amber-600 dark:text-amber-400">
+                                        <i class="fas fa-lock text-xs" aria-hidden="true"></i> Confidential
+                                    </span>` :
+                                    `<a href="${project.codeUrl}" target="_blank" rel="noopener noreferrer"
+                                       class="flex items-center gap-1.5 text-sm font-medium text-muted-light dark:text-muted-dark hover:text-surface-900 dark:hover:text-surface-100 transition-colors"
+                                       aria-label="View source code of ${project.title}">
+                                        <i class="fab fa-github text-xs" aria-hidden="true"></i> Source
+                                    </a>`
+                                }
+                            </div>
+                        </div>`;
+
+                        grid.appendChild(card);
+                    });
+
+                    this.observeRevealItems();
+                },
+
+                observeRevealItems() {
+                    const items = document.querySelectorAll('.reveal-item:not(.visible)');
+                    if (!items.length) return;
+                    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (prefersReducedMotion) {
+                        items.forEach(el => el.classList.add('visible'));
+                        return;
+                    }
+                    const obs = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('visible');
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+                    items.forEach(el => obs.observe(el));
+                },
+
+                populateCategories(categories) {
+                    const selects = [document.getElementById('category-filter'), document.getElementById('category-filter-mobile')];
+                    selects.forEach(sel => {
+                        if (!sel) return;
+                        while (sel.options.length > 1) sel.remove(1);
+                        categories.forEach(cat => {
+                            const opt = document.createElement('option');
+                            opt.value = cat;
+                            opt.textContent = cat;
+                            sel.appendChild(opt);
+                        });
+                    });
+                },
+
+                renderPageNumbers(totalPages) {
+                    const container = document.getElementById('pagination-numbers');
+                    if (!container) return;
+                    container.innerHTML = '';
+
+                    const maxVisible = 5;
+                    let startPage = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+                    let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+                    if (endPage - startPage + 1 < maxVisible) {
+                        startPage = Math.max(1, endPage - maxVisible + 1);
+                    }
+
+                    for (let i = startPage; i <= endPage; i++) {
+                        const btn = document.createElement('button');
+                        btn.className = `w-10 h-10 rounded-lg font-medium text-sm transition-all active:scale-95 ${i === currentPage
+                            ? 'bg-accent text-white shadow-lg shadow-accent/20'
+                            : 'border border-surface-200 dark:border-surface-700 text-surface-900 dark:text-surface-100 hover:bg-surface-200/50 dark:hover:bg-surface-800/50'
+                            }`;
+                        btn.textContent = i;
+                        btn.setAttribute('aria-label', `Go to page ${i}`);
+                        if (i === currentPage) btn.setAttribute('aria-current', 'page');
+                        btn.addEventListener('click', () => this.goToPage(i));
+                        container.appendChild(btn);
+                    }
+                },
+
+                goToPage(page) {
+                    currentPage = page;
+                    this.renderCards();
+                    document.getElementById('project-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                },
+
+                renderActiveFilters() {
+                    const container = document.getElementById('active-filters');
+                    if (!container) return;
+                    container.innerHTML = '';
+
+                    const pills = [];
+                    if (searchQuery) {
+                        pills.push({ label: `Search: "${searchQuery}"`, action: () => { filterLogic.setSearch(''); const si = document.getElementById('search-input'); const sim = document.getElementById('search-input-mobile'); if (si) si.value = ''; if (sim) sim.value = ''; } });
+                    }
+                    if (selectedCategory !== 'all') {
+                        pills.push({ label: `Category: ${selectedCategory}`, action: () => { filterLogic.setCategory('all'); const cf = document.getElementById('category-filter'); const cfm = document.getElementById('category-filter-mobile'); if (cf) cf.value = 'all'; if (cfm) cfm.value = 'all'; } });
+                    }
+
+                    if (pills.length === 0) {
+                        container.classList.add('hidden');
+                        return;
+                    }
+                    container.classList.remove('hidden');
+
+                    pills.forEach(pill => {
+                        const btn = document.createElement('button');
+                        btn.className = 'filter-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent/10 text-accent text-sm font-medium hover:bg-accent/20 active:scale-95 transition-all';
+                        btn.setAttribute('role', 'listitem');
+                        btn.innerHTML = `${pill.label} <i class="fas fa-times text-xs" aria-hidden="true"></i>`;
+                        btn.addEventListener('click', pill.action);
+                        container.appendChild(btn);
+                    });
+
+                    if (pills.length > 1) {
+                        const clearBtn = document.createElement('button');
+                        clearBtn.className = 'filter-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-200/50 dark:bg-surface-700/50 text-muted-light dark:text-muted-dark text-sm font-medium hover:bg-surface-200 dark:hover:bg-surface-700 active:scale-95 transition-all';
+                        clearBtn.textContent = 'Clear all';
+                        clearBtn.addEventListener('click', () => filterLogic.clearAll());
+                        container.appendChild(clearBtn);
+                    }
+                },
+
+                animateStats() {
+                    const uniqueTech = new Set();
+                    let webAppCount = 0;
+                    let autoCount = 0;
+                    let landingPageCount = 0;
+                    allProjects.forEach(p => {
+                        if (p.tech) p.tech.forEach(t => uniqueTech.add(t));
+                        if (p.category && p.category.includes('Web App')) webAppCount++;
+                        if (p.category && p.category.includes('Automation')) autoCount++;
+                        if (p.category && p.category.includes('Landing Page')) landingPageCount++;
+                    });
+                    utils.animateCounter(document.getElementById('stat-projects'), allProjects.length);
+                    utils.animateCounter(document.getElementById('stat-ai'), webAppCount);
+                    utils.animateCounter(document.getElementById('stat-automations'), autoCount);
+                    utils.animateCounter(document.getElementById('stat-tech'), uniqueTech.size);
+                    utils.animateCounter(document.getElementById('stat-landing-page'), landingPageCount);
+                }
+            };
+
+            const imageModal = {
+                init() {
+                    const modal = document.getElementById('image-modal');
+                    const closeBtn = document.getElementById('modal-close-btn');
+                    const bgOverlay = document.getElementById('modal-bg');
+
+                    if (closeBtn) closeBtn.addEventListener('click', () => this.close());
+                    if (bgOverlay) bgOverlay.addEventListener('click', () => this.close());
+                    if (modal) {
+                        modal.addEventListener('click', (e) => {
+                            if (e.target === modal) this.close();
+                        });
+                    }
+
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+                            this.close();
+                        }
+                    });
+                },
+
+                open(src, title) {
+                    const modal = document.getElementById('image-modal');
+                    const modalImg = document.getElementById('modal-image');
+                    const modalTitle = document.getElementById('image-modal-title');
+                    const modalInfo = document.getElementById('modal-info');
+
+                    if (!modal || !modalImg) return;
+
+                    modalImg.src = src;
+                    modalImg.alt = `${title} - enlarged view`;
+                    if (modalTitle) modalTitle.textContent = title;
+                    if (modalInfo) modalInfo.textContent = 'Click anywhere to close or press ESC';
+
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                },
+
+                close() {
+                    const modal = document.getElementById('image-modal');
+                    if (modal) {
+                        modal.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
+                }
+            };
+
+            async function init() {
+                renderer.renderSkeletons(6);
+                themeManager.init();
+                imageModal.init();
+
+                const yearEl = document.getElementById('footer-year');
+                if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+                try {
+                    let visits = parseInt(localStorage.getItem(config.visitsKey) || '0', 10);
+                    visits++;
+                    localStorage.setItem(config.visitsKey, visits.toString());
+                    const vcEl = document.getElementById('visit-count');
+                    if (vcEl) vcEl.textContent = visits;
+                } catch { /* storage unavailable */ }
+
+                const data = await dataFetcher.fetch();
+                allProjects = data.projects || FALLBACK_PROJECTS;
+                lastUpdated = data.lastUpdated || '';
+
+                const luEl = document.getElementById('last-updated');
+                if (luEl) luEl.querySelector('span').textContent = 'Updated ' + utils.formatDate(lastUpdated);
+
+                const categories = filterLogic.extractCategories(allProjects);
+                renderer.populateCategories(categories);
+
+                filteredProjects = [...allProjects];
+                renderer.renderCards();
+
+                setTimeout(() => renderer.animateStats(), 400);
+
+                const debouncedSearch = utils.debounce((query) => filterLogic.setSearch(query), 200);
+                const searchInput = document.getElementById('search-input');
+                const searchInputMobile = document.getElementById('search-input-mobile');
+                if (searchInput) searchInput.addEventListener('input', (e) => {
+                    debouncedSearch(e.target.value);
+                    if (searchInputMobile) searchInputMobile.value = e.target.value;
+                });
+                if (searchInputMobile) searchInputMobile.addEventListener('input', (e) => {
+                    debouncedSearch(e.target.value);
+                    if (searchInput) searchInput.value = e.target.value;
+                });
+
+                const catFilter = document.getElementById('category-filter');
+                const catFilterMobile = document.getElementById('category-filter-mobile');
+                if (catFilter) catFilter.addEventListener('change', (e) => {
+                    filterLogic.setCategory(e.target.value);
+                    if (catFilterMobile) catFilterMobile.value = e.target.value;
+                });
+                if (catFilterMobile) catFilterMobile.addEventListener('change', (e) => {
+                    filterLogic.setCategory(e.target.value);
+                    if (catFilter) catFilter.value = e.target.value;
+                });
+
+                // Pagination buttons
+                const prevBtn = document.getElementById('pagination-prev');
+                const nextBtn = document.getElementById('pagination-next');
+                if (prevBtn) prevBtn.addEventListener('click', () => {
+                    if (currentPage > 1) renderer.goToPage(currentPage - 1);
+                });
+                if (nextBtn) nextBtn.addEventListener('click', () => {
+                    const totalPages = Math.ceil(filteredProjects.length / itemsPerPage);
+                    if (currentPage < totalPages) renderer.goToPage(currentPage + 1);
+                });
+
+                const btt = document.getElementById('back-to-top');
+                if (btt) {
+                    window.addEventListener('scroll', () => {
+                        if (window.scrollY > 500) {
+                            btt.classList.remove('opacity-0', 'pointer-events-none');
+                            btt.classList.add('opacity-100');
+                        } else {
+                            btt.classList.add('opacity-0', 'pointer-events-none');
+                            btt.classList.remove('opacity-100');
+                        }
+                    }, { passive: true });
+                    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+                }
+
+                document.querySelectorAll('a[href^="#"]').forEach(a => {
+                    a.addEventListener('click', (e) => {
+                        const target = document.querySelector(a.getAttribute('href'));
+                        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+            return { config, dataFetcher, themeManager, filterLogic, renderer, utils, imageModal, init };
+        })();
+    </script>
+
+    <!-- ===================== THREE.JS 3D HERO SCENE ===================== -->
+    <script type="module">
+        (async () => {
+            'use strict';
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.getElementById('hero-canvas')?.remove();
+                document.getElementById('hero-fallback')?.classList.remove('hidden');
+                return;
+            }
+
+            function supportsWebGL() {
+                try {
+                    const c = document.createElement('canvas');
+                    return !!(c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'));
+                } catch { return false; }
+            }
+            if (!supportsWebGL()) {
+                document.getElementById('hero-canvas')?.remove();
+                document.getElementById('hero-fallback')?.classList.remove('hidden');
+                return;
+            }
+
+            let THREE;
+            try {
+                THREE = await import('three');
+            } catch (err) {
+                console.warn('Three.js module load failed:', err);
+                document.getElementById('hero-canvas')?.remove();
+                document.getElementById('hero-fallback')?.classList.remove('hidden');
+                return;
+            }
+
+            const canvas = document.getElementById('hero-canvas');
+            if (!canvas) return;
+
+            const fallback = document.getElementById('hero-fallback');
+            if (fallback) fallback.classList.add('hidden');
+
+            const scene = new THREE.Scene();
+            const heroEl = document.getElementById('hero');
+            let width = heroEl ? heroEl.clientWidth : window.innerWidth;
+            let height = heroEl ? heroEl.clientHeight : window.innerHeight;
+
+            const camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 100);
+            camera.position.set(0, 0, 5.5);
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setClearColor(0x000000, 0);
+
+            // Color helpers — accent #2837bf
+            const isDark = () => document.documentElement.classList.contains('dark');
+            const accentHex = () => isDark() ? 0x2837bf : 0x1e2a8a;
+            const accentHexLight = () => isDark() ? 0x4a5ce6 : 0x2837bf;
+
+            // Central icosahedron — neural network node aesthetic
+            const icoGeo = new THREE.IcosahedronGeometry(Math.max(0.01, 1.4), 1);
+            const icoWireMat = new THREE.MeshBasicMaterial({
+                color: accentHex(), wireframe: true, transparent: true, opacity: 0.5
+            });
+            const icoSolidMat = new THREE.MeshPhongMaterial({
+                color: accentHex(), transparent: true, opacity: 0.08,
+                emissive: accentHex(), emissiveIntensity: 0.2, side: THREE.DoubleSide
+            });
+            const icoWire = new THREE.Mesh(icoGeo, icoWireMat);
+            const icoSolid = new THREE.Mesh(icoGeo, icoSolidMat);
+
+            // Inner torus ring — data flow
+            const torusGeo = new THREE.TorusGeometry(Math.max(0.01, 2.2), Math.max(0.001, 0.015), 16, 80);
+            const torusMat = new THREE.MeshBasicMaterial({ color: accentHex(), transparent: true, opacity: 0.3 });
+            const torus = new THREE.Mesh(torusGeo, torusMat);
+            torus.rotation.x = Math.PI / 2.5;
+
+            // Second tilted ring
+            const torus2Geo = new THREE.TorusGeometry(Math.max(0.01, 1.8), Math.max(0.001, 0.01), 16, 64);
+            const torus2Mat = new THREE.MeshBasicMaterial({ color: accentHexLight(), transparent: true, opacity: 0.15 });
+            const torus2 = new THREE.Mesh(torus2Geo, torus2Mat);
+            torus2.rotation.x = Math.PI / 1.3;
+            torus2.rotation.y = Math.PI / 4;
+
+            // Orbiting nodes — like neural network neurons
+            const orbiters = [];
+            const orbiterConfigs = [
+                { type: 'oct', size: 0.12, dist: 2.6, yOff: 0.4, speed: 0.25, phase: 0 },
+                { type: 'tet', size: 0.10, dist: 2.9, yOff: -0.3, speed: 0.18, phase: 1.3 },
+                { type: 'oct', size: 0.08, dist: 3.1, yOff: 0.6, speed: 0.3, phase: 2.6 },
+                { type: 'tet', size: 0.11, dist: 2.4, yOff: -0.5, speed: 0.22, phase: 4.0 },
+                { type: 'ico', size: 0.09, dist: 3.3, yOff: 0.1, speed: 0.15, phase: 5.2 },
+                { type: 'oct', size: 0.07, dist: 2.0, yOff: 0.8, speed: 0.35, phase: 3.5 },
+            ];
+
+            orbiterConfigs.forEach(cfg => {
+                let geo;
+                if (cfg.type === 'oct') geo = new THREE.OctahedronGeometry(Math.max(0.01, cfg.size), 0);
+                else if (cfg.type === 'tet') geo = new THREE.TetrahedronGeometry(Math.max(0.01, cfg.size), 0);
+                else geo = new THREE.IcosahedronGeometry(Math.max(0.01, cfg.size), 0);
+
+                const mat = new THREE.MeshBasicMaterial({
+                    color: accentHexLight(), wireframe: true, transparent: true, opacity: 0.45
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.userData = { dist: cfg.dist, yOff: cfg.yOff, speed: cfg.speed, phase: cfg.phase };
+                orbiters.push(mesh);
+                scene.add(mesh);
+            });
+
+            // Particles — data points
+            const particleCount = 150;
+            const pPositions = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount; i++) {
+                pPositions[i * 3] = (Math.random() - 0.5) * 14;
+                pPositions[i * 3 + 1] = (Math.random() - 0.5) * 14;
+                pPositions[i * 3 + 2] = (Math.random() - 0.5) * 14;
+            }
+            const particleGeo = new THREE.BufferGeometry();
+            particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+            const particleMat = new THREE.PointsMaterial({
+                color: accentHex(), size: 0.03, transparent: true, opacity: 0.35, sizeAttenuation: true
+            });
+            const particles = new THREE.Points(particleGeo, particleMat);
+            scene.add(particles);
+
+            // Lights
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.35);
+            const pointLight = new THREE.PointLight(accentHex(), 1.2, 20);
+            pointLight.position.set(3, 2, 4);
+            scene.add(ambientLight, pointLight);
+
+            // Main group
+            const mainGroup = new THREE.Group();
+            mainGroup.add(icoWire, icoSolid, torus, torus2);
+            scene.add(mainGroup);
+
+            // Mouse parallax
+            let mouseX = 0, mouseY = 0;
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+                mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            }, { passive: true });
+
+            // Visibility
+            let isVisible = true;
+            let animFrameId = null;
+
+            if (heroEl) {
+                const heroObs = new IntersectionObserver(([entry]) => {
+                    isVisible = entry.isIntersecting;
+                }, { threshold: 0.05 });
+                heroObs.observe(heroEl);
+            }
+
+            // Theme change
+            document.addEventListener('themechange', (e) => {
+                const dark = e.detail.isDark;
+                const ac = dark ? 0x2837bf : 0x1e2a8a;
+                const acl = dark ? 0x4a5ce6 : 0x2837bf;
+
+                icoWireMat.color.setHex(ac);
+                icoSolidMat.color.setHex(ac);
+                icoSolidMat.emissive.setHex(ac);
+                icoSolidMat.opacity = dark ? 0.08 : 0.05;
+                torusMat.color.setHex(ac);
+                torus2Mat.color.setHex(acl);
+                orbiters.forEach(o => o.material.color.setHex(acl));
+                particleMat.color.setHex(ac);
+                pointLight.color.setHex(ac);
+            });
+
+            // Resize
+            function onResize() {
+                if (!heroEl) return;
+                width = heroEl.clientWidth;
+                height = heroEl.clientHeight;
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height);
+            }
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(onResize, 150);
+            });
+
+            // Animation loop
+            function animate() {
+                animFrameId = requestAnimationFrame(animate);
+
+                if (!isVisible || document.hidden) return;
+
+                const time = performance.now() * 0.001;
+
+                mainGroup.rotation.y = time * 0.1;
+                mainGroup.rotation.x = Math.sin(time * 0.07) * 0.15;
+                torus.rotation.z = time * 0.08;
+                torus2.rotation.z = -time * 0.06;
+
+                orbiters.forEach(o => {
+                    const d = o.userData;
+                    const a = d.phase + time * d.speed;
+                    o.position.x = Math.cos(a) * d.dist;
+                    o.position.z = Math.sin(a) * d.dist;
+                    o.position.y = d.yOff + Math.sin(time * 0.4 + d.phase) * 0.35;
+                    o.rotation.x = time * 0.6;
+                    o.rotation.y = time * 0.4;
+                });
+
+                particles.rotation.y = time * 0.012;
+                particles.rotation.x = Math.sin(time * 0.02) * 0.04;
+
+                camera.position.x += (mouseX * 0.6 - camera.position.x) * 0.03;
+                camera.position.y += (-mouseY * 0.4 - camera.position.y) * 0.03;
+                camera.lookAt(0, 0, 0);
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('beforeunload', () => {
+                if (animFrameId) cancelAnimationFrame(animFrameId);
+                renderer.dispose();
+                icoGeo.dispose(); torusGeo.dispose(); torus2Geo.dispose(); particleGeo.dispose();
+                icoWireMat.dispose(); icoSolidMat.dispose(); torusMat.dispose(); torus2Mat.dispose(); particleMat.dispose();
+                orbiters.forEach(o => { o.geometry.dispose(); o.material.dispose(); });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
